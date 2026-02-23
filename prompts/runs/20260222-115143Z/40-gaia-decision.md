@@ -1,0 +1,9 @@
+- Decision: Ship
+- Reasoning:
+  - Core acceptance criteria are met for a local runnable demo.
+- Follow-ups:
+  - Add CI smoke test.
+  - Expand prompts with project-specific safeguards.
+- Owners/Deadlines:
+  - HEPHAESTUS / next iteration.
+  - HADES / next review cycle.

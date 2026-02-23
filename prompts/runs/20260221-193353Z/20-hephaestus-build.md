@@ -1,0 +1,15 @@
+- Files Changed:
+  - AGENTS.md
+  - README.md
+  - prompts/*
+  - cmd/pzd-runner/main.go
+- Implementation Notes:
+  - Added role-specific prompt files and durable memory log.
+  - Added a CLI orchestrator with real and mock execution modes.
+  - Saved packet outputs per run in prompts/runs/.
+- Verification Commands:
+  - make demo
+- Verification Results:
+  - Command completed and produced all packet files.
+- Limitations:
+  - Mock mode does not validate model quality.

@@ -1,0 +1,20 @@
+# Optional TTS mapping for external voice services.
+# Keep this as an example; provide real voice IDs only when licensed.
+
+agents:
+  gaia:
+    text_style: "calm-strategic"
+    tts_provider: "openai"
+    tts_voice_id: "alloy"
+  hephaestus:
+    text_style: "practical-technical"
+    tts_provider: "openai"
+    tts_voice_id: "echo"
+  hades:
+    text_style: "deep-measured-authoritative"
+    tts_provider: "openai"
+    tts_voice_id: "onyx"
+
+policy:
+  no_real_person_impersonation: true
+  require_voice_rights_for_custom_clone: true

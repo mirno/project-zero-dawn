@@ -1,0 +1,15 @@
+# Project Zero Dawn default Codex command policy.
+
+# Safe read-only commands.
+prefix_rule(prefix = ["git", "status"], decision = "allow")
+prefix_rule(prefix = ["git", "diff"], decision = "allow")
+prefix_rule(prefix = ["git", "log"], decision = "allow")
+prefix_rule(prefix = ["rg"], decision = "allow")
+
+# Ask before dependency changes or branch-changing operations.
+prefix_rule(prefix = ["npm", "install"], decision = "ask")
+prefix_rule(prefix = ["pnpm", "add"], decision = "ask")
+prefix_rule(prefix = ["git", "checkout"], decision = "ask")
+
+# Deny dangerous destructive resets by default.
+prefix_rule(prefix = ["git", "reset", "--hard"], decision = "deny")

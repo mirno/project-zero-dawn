@@ -1,0 +1,10 @@
+{
+  "hooks": [
+    {
+      "name": "all-events-log",
+      "event_type": "*",
+      "command": "cat > /tmp/pzd-last-event.json",
+      "timeout_seconds": 5
+    }
+  ]
+}

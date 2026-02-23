@@ -1,0 +1,12 @@
+- Objective: Deliver the requested outcome: collision check B
+- Scope In: Create a minimal runnable workflow and durable prompt/memory process.
+- Scope Out: Hosted queues, TTS, and nonessential integrations.
+- Constraints: Keep changes local, explicit, and testable from the repo.
+- Acceptance Tests:
+  - A command runs the 4-stage packet cycle.
+  - Run artifacts are saved under prompts/runs/<timestamp>/.
+  - AGENTS.md requires durable prompt-based memory.
+- Risk Watchlist:
+  - API credential handling.
+  - Drift between plan and implementation.
+  - Missing verification evidence.

@@ -1,0 +1,35 @@
+runtime:
+  mode: repo-local
+  run_artifacts_dir: prompts/runs
+  memory_log: prompts/memory-log.md
+
+model:
+  provider: openai
+  default_model_env: PZD_MODEL
+  default_model_fallback: gpt-5
+  responses_url_env: OPENAI_RESPONSES_URL
+
+auth:
+  strategy: env
+  api_key_env: OPENAI_API_KEY
+  escalation_strategy: sops-age
+  local_cli_command_env: PZD_CODEX_CLI_COMMAND
+  adapter_command_env: PZD_CODEX_ADAPTER_CMD
+
+policy:
+  command_guard_rules: .codex/rules/default.rules
+  require_adr_check: true
+  adr_file: docs/adr/0001-language-selection.md
+
+events:
+  bus_package: runtime/events
+  hook_command_env: PZD_EVENT_HOOK_CMD
+  hooks_file_env: PZD_EVENT_HOOKS_FILE
+
+orchestration:
+  order:
+    - GAIA
+    - HEPHAESTUS
+    - HADES
+    - GAIA
+  runner: cmd/pzd-runner/main.go

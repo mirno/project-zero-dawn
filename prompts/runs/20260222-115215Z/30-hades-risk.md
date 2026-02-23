@@ -1,0 +1,12 @@
+- Gate: PASS-WITH-CONDITIONS
+- Critical Findings:
+  - None.
+- High Findings:
+  - Real API mode depends on valid OPENAI_API_KEY and reachable endpoint.
+- Medium Findings:
+  - Prompt quality may need iterative hardening for production tasks.
+- Required Mitigations:
+  - Add CI smoke test for --mock mode.
+  - Add response schema checks for stricter packet format validation.
+- Residual Risk:
+  - Output quality remains model-dependent.

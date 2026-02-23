@@ -1,0 +1,1 @@
+final event bus verification
