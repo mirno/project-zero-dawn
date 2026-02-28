@@ -1,22 +1,13 @@
 # Project Zero Dawn
-Project Zero Dawn is inspired by the game Horizon Zero Dawn. This project will use the same AI names to present our programming agents:
-- GAIA
-- HADES
-- HEPHAESTUS
-- MINEVRA
-- AETHER
-- APOLLO
-- ARTEMIS
-- DEMETER
-<!--- Rename accordingly-->
-- ELUTHERIA/ELEUTHIAs
-- POSEIDON
-
-It aims to build a Unified/personal AI assistant using OpenAI CODEX.
+Project Zero Dawn is a local-first Codex workflow for durable software delivery.
+It uses a small named cast inspired by Horizon Zero Dawn, but the implemented goal is concrete:
+- Run a repeatable `GAIA -> HEPHAESTUS -> HADES -> GAIA` delivery loop.
+- Preserve plans, build evidence, risk reviews, and decisions on disk.
+- Keep the core path repo-owned and runnable without a hosted orchestrator.
 
 ## What this repo is
 - This is primarily a repo/editor-driven workflow.
-- The core loop can run locally as a script using prompt files in this repo.
+- The core loop runs locally via the Go runner and prompt files in this repo.
 - Optional external services are only needed for things like voice, async jobs, or other integrations.
 
 ## Agent Specializations
@@ -25,6 +16,12 @@ It aims to build a Unified/personal AI assistant using OpenAI CODEX.
 - HADES: auditing + testing
 - APOLLO: specs/docs/TODO/memory curation
 - AETHER: conventional commit stewardship
+
+## Skill Wiring
+- The authoritative repo charter is `AGENTS.md`.
+- Repo-local skills are documented under `.agents/skills/`.
+- Implemented skills today: `gaia-orchestrator`, `hephaestus-builder`, `hades-guardian`.
+- APOLLO and AETHER are part of the workflow contract, but they are currently packet/prompt responsibilities rather than separate local skills.
 
 ## Codex Port Strategy
 - Claude-specific runtime concepts are mapped to Codex-specific structures in:
@@ -82,6 +79,11 @@ make run-codex-cli TASK="Plan and review a secure auth refactor"
 Adapter contract:
 - Runner executes `PZD_CODEX_CLI_COMMAND` with prompt on stdin by default.
 - Optional: set `PZD_CODEX_ADAPTER_CMD` to use a JSON adapter command.
+
+### Codex CLI note
+- `.codex/rules/default.rules` is validated against `codex-cli 0.102.0`.
+- Current rule syntax uses `prefix_rule(pattern = [...], decision = "...")`.
+- Valid decisions used in this repo are `allow`, `prompt`, and `forbidden`.
 
 ### Output locations
 - Prompt templates: `prompts/*-system.md`

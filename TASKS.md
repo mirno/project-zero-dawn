@@ -8,6 +8,7 @@ Use this file as the durable TODO list for Project Zero Dawn.
 - [ ] Wire APOLLO and AETHER packet generation into automated handoff flow.
 
 ## Done
+- [x] 2026-02-28: Fix `.codex/rules/default.rules` for `codex-cli 0.102.0` and clarify repo skill wiring in docs.
 - [x] 2026-02-22: Implement Go runtime/events hook bus skeleton with command hooks and config loader.
 - [x] 2026-02-22: Expand agent governance with APOLLO (docs/specs/TODO) and AETHER (conventional commit stewardship).
 - [x] 2026-02-21: Document strategic framing with three golden circles (`docs/three-golden-circles.md`).

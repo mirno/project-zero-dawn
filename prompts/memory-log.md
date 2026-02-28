@@ -135,3 +135,8 @@ Use this file to preserve critical context across editor/chat sessions.
 - Decision: Ship
 - Run Artifacts: prompts/runs/20260222-115215Z
 - Next Action: Review follow-ups in `40-gaia-decision.md` and schedule owner assignments.
+
+## 2026-02-28 13:59:00Z
+- Reviewed repo goal and aligned README with the implemented local-first Codex workflow.
+- Fixed `.codex/rules/default.rules` for `codex-cli 0.102.0` by switching to `pattern` plus `allow`/`prompt`/`forbidden`.
+- Documented repo-local skill wiring in `README.md`, `docs/codex-three-agent-runbook.md`, and `.codex/AGENTS.md`.

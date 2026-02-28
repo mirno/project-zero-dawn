@@ -51,6 +51,12 @@ Adapter files:
 - Default path: `PZD_CODEX_CLI_COMMAND` executes directly with prompt stdin
 - Optional adapter: `PZD_CODEX_ADAPTER_CMD` or `--adapter-cmd`
 
+## Local Codex Notes
+- Repo charter: `AGENTS.md`
+- Repo-local skills: `.agents/skills/`
+- Command rules: `.codex/rules/default.rules`
+- For `codex-cli 0.102.0`, the rules file must use `pattern` and decisions like `allow`, `prompt`, and `forbidden`.
+
 ## Demo Checklist
 - Command exits successfully.
 - Four packet files are created:
